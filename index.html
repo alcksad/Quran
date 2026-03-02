@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خطة حفظ ومراجعة القرآن الكريم في ثلاث سنوات</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green-dark: #1a5c1a;
+  --green-mid: #2e7d32;
+  --green-light: #a5d6a7;
+  --gold: #c8a00a;
+  --gold-light: #fff9c4;
+  --bg: #f5f0e8;
+  --white: #ffffff;
+  --gray: #e0e0e0;
+  --text: #1a1a1a;
+  --border: #c8b89a;
+  --blue-light: #bbdefb;
+  --blue-mid: #1565c0;
+  --purple-light: #e1bee7;
+  --purple-mid: #6a1b9a;
+  --orange-light: #ffe0b2;
+  --orange-mid: #e65100;
+  --red-light: #ffcdd2;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'Cairo', 'Amiri', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  direction: rtl;
+  min-height: 100vh;
+}
+header {
+  background: linear-gradient(135deg, #1a3a1a 0%, var(--green-dark) 50%, #2e5c2e 100%);
+  color: white;
+  padding: 18px 24px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+}
+header h1 { font-size: 1.6rem; font-weight: 700; letter-spacing: 1px; }
+header p { font-size: 0.9rem; opacity: 0.85; margin-top: 3px; }
+.basmala { font-family: 'Amiri', serif; font-size: 1.4rem; color: var(--gold); margin-bottom: 4px; }
+
+.container { max-width: 1100px; margin: 0 auto; padding: 16px; }
+
+/* Controls */
+.controls-bar {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 14px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+}
+.controls-bar label { font-size: 0.92rem; font-weight: 600; color: var(--green-dark); }
+.controls-bar input[type="date"] {
+  padding: 6px 10px;
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.9rem;
+  background: var(--bg);
+  cursor: pointer;
+  outline: none;
+}
+.controls-bar input[type="date"]:focus { border-color: var(--green-mid); }
+.btn {
+  padding: 7px 18px;
+  border: none;
+  border-radius: 6px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-primary { background: var(--green-dark); color: white; }
+.btn-primary:hover { background: var(--green-mid); }
+.btn-secondary { background: var(--gold); color: white; }
+.btn-secondary:hover { background: #b8900a; }
+.btn-outline { background: white; color: var(--green-dark); border: 1.5px solid var(--green-dark); }
+.btn-outline:hover { background: var(--green-light); }
+
+/* Progress */
+.progress-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 10px 0;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+}
+.progress-title { font-size: 0.92rem; font-weight: 700; color: var(--green-dark); margin-bottom: 10px; }
+.stats-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+.stat-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 14px;
+  text-align: center;
+  min-width: 110px;
+  flex: 1;
+}
+.stat-num { font-size: 1.5rem; font-weight: 700; color: var(--green-dark); }
+.stat-label { font-size: 0.75rem; color: #555; margin-top: 2px; }
+.progress-bar-wrap { background: var(--gray); border-radius: 20px; height: 18px; overflow: hidden; margin-top: 6px; }
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--green-dark), var(--green-mid), #66bb6a);
+  border-radius: 20px;
+  transition: width 0.5s;
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-size: 0.7rem; font-weight: 700;
+}
+
+/* Legend */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1px solid rgba(0,0,0,0.1);
+}
+.legend-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+
+/* Navigation */
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--green-dark);
+  color: white;
+  border-radius: 10px;
+  padding: 10px 16px;
+  margin: 10px 0;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.nav-bar .nav-btn {
+  background: rgba(255,255,255,0.15);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 14px;
+  cursor: pointer;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+.nav-bar .nav-btn:hover { background: rgba(255,255,255,0.3); }
+.nav-bar .month-label { font-size: 1.1rem; font-weight: 700; text-align: center; }
+.nav-bar .year-select {
+  background: rgba(255,255,255,0.15);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.88rem;
+  cursor: pointer;
+  outline: none;
+}
+.nav-bar .year-select option { background: var(--green-dark); color: white; }
+
+/* Month summary banner */
+.month-summary {
+  background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
+  border: 1px solid var(--green-light);
+  border-radius: 8px;
+  padding: 10px 16px;
+  margin-bottom: 10px;
+  font-size: 0.85rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+.month-summary span { color: var(--green-dark); font-weight: 600; }
+
+/* Table */
+.schedule-wrap {
+  background: white;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  box-shadow: 0 1px 8px rgba(0,0,0,0.08);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+thead tr {
+  background: linear-gradient(135deg, var(--green-dark), #2e7d32);
+  color: white;
+}
+thead th {
+  padding: 11px 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: center;
+  border-left: 1px solid rgba(255,255,255,0.15);
+}
+thead th:last-child { border-left: none; }
+tbody tr {
+  border-bottom: 1px solid #f0e8d8;
+  transition: background 0.15s;
+}
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { filter: brightness(0.97); }
+
+/* Row types */
+tr.row-friday {
+  background: #f8f8f8 !important;
+  opacity: 0.65;
+}
+tr.row-normal { background: #ffffff; }
+tr.row-monthly { background: #fffde7; }
+tr.row-quarterly { background: #e8f5e9; }
+tr.row-annual { background: #e3f2fd; }
+tr.row-complete { background: #f3e5f5; }
+
+td {
+  padding: 9px 12px;
+  font-size: 0.84rem;
+  vertical-align: middle;
+  text-align: center;
+}
+.td-date { min-width: 130px; text-align: right; }
+.date-day { font-weight: 700; color: var(--green-dark); font-size: 0.88rem; }
+.date-full { font-size: 0.75rem; color: #666; margin-top: 1px; }
+
+.td-type { min-width: 90px; }
+.type-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.badge-normal { background: #e8f5e9; color: #1b5e20; border: 1px solid #a5d6a7; }
+.badge-monthly { background: #fff8e1; color: #e65100; border: 1px solid #ffcc80; }
+.badge-quarterly { background: #e0f2f1; color: #004d40; border: 1px solid #80cbc4; }
+.badge-annual { background: #e3f2fd; color: #0d47a1; border: 1px solid #90caf9; }
+.badge-friday { background: #f5f5f5; color: #757575; border: 1px solid #e0e0e0; }
+.badge-complete { background: #f3e5f5; color: #4a148c; border: 1px solid #ce93d8; }
+
+.td-activities { text-align: right; }
+.tasks-list { display: flex; flex-direction: column; gap: 5px; }
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+}
+.task-memorize {
+  background: #fff9c4;
+  border: 1px solid #f9a825;
+}
+.task-review-daily {
+  background: #e8f5e9;
+  border: 1px solid #66bb6a;
+}
+.task-review-monthly {
+  background: #fff3e0;
+  border: 1px solid #ffb74d;
+}
+.task-review-quarterly {
+  background: #e0f2f1;
+  border: 1px solid #4db6ac;
+}
+.task-review-annual {
+  background: #e8eaf6;
+  border: 1px solid #7986cb;
+}
+.task-complete {
+  background: #f3e5f5;
+  border: 1px solid #ba68c8;
+}
+.task-friday {
+  color: #9e9e9e;
+  font-style: italic;
+  font-size: 0.8rem;
+  padding: 4px 10px;
+}
+
+/* Checkbox */
+.cb-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+}
+input[type="checkbox"].task-cb {
+  width: 17px; height: 17px;
+  cursor: pointer;
+  accent-color: var(--green-dark);
+  flex-shrink: 0;
+}
+input[type="checkbox"].task-cb:checked + .task-text {
+  text-decoration: line-through;
+  color: #9e9e9e;
+}
+.task-text { flex: 1; }
+.page-badge {
+  background: var(--green-dark);
+  color: white;
+  padding: 1px 7px;
+  border-radius: 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.page-badge.review-badge { background: #388e3c; }
+.page-badge.monthly-badge { background: var(--orange-mid); }
+.page-badge.quarterly-badge { background: #00695c; }
+.page-badge.annual-badge { background: var(--blue-mid); }
+.page-badge.complete-badge { background: var(--purple-mid); }
+
+/* Page Grid Tab */
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin: 14px 0 0 0;
+}
+.tab-btn {
+  padding: 8px 18px;
+  border: 1.5px solid var(--border);
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+  background: #e8e0d0;
+  color: #555;
+  cursor: pointer;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.15s;
+}
+.tab-btn.active {
+  background: var(--green-dark);
+  color: white;
+  border-color: var(--green-dark);
+}
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+.tab-wrap {
+  background: white;
+  border: 1.5px solid var(--border);
+  border-radius: 0 10px 10px 10px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+}
+
+/* Page grid */
+.page-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+  gap: 4px;
+  margin-top: 10px;
+}
+.pg-cell {
+  width: 42px; height: 38px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 5px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  border: 1.5px solid var(--border);
+  background: #f5f5f5;
+  color: #aaa;
+  cursor: default;
+  transition: all 0.2s;
+  position: relative;
+}
+.pg-cell.memorized { background: #fff9c4; color: #e65100; border-color: #ffcc80; }
+.pg-cell.reviewed { background: #e8f5e9; color: #1b5e20; border-color: #a5d6a7; }
+.pg-cell.both { background: #c8e6c9; color: #1b5e20; border-color: #66bb6a; }
+.pg-cell:hover { transform: scale(1.1); z-index: 5; }
+
+/* Grid legend */
+.grid-legend {
+  display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; font-size: 0.78rem;
+}
+.gl-item { display: flex; align-items: center; gap: 5px; }
+.gl-swatch { width: 18px; height: 14px; border-radius: 3px; border: 1px solid rgba(0,0,0,0.2); }
+
+/* Print */
+@media print {
+  .controls-bar, .nav-bar, .tabs, .btn, .progress-card { display: none !important; }
+  header { position: relative; }
+  .schedule-wrap { box-shadow: none; }
+  tr.row-friday { display: none; }
+}
+
+/* Responsive */
+@media (max-width: 650px) {
+  thead th:nth-child(2) { display: none; }
+  td:nth-child(2) { display: none; }
+  .stats-row { justify-content: center; }
+  .stat-box { min-width: 80px; }
+  td { padding: 7px 6px; font-size: 0.78rem; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="basmala">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+  <h1>📖 خطة حفظ ومراجعة القرآن الكريم</h1>
+  <p>جدول تفصيلي كامل · ثلاث سنوات · 604 صفحة</p>
+</header>
+
+<div class="container">
+  <!-- Controls -->
+  <div class="controls-bar">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <label for="startDate">📅 تاريخ البدء:</label>
+      <input type="date" id="startDate" value="2025-01-06">
+      <button class="btn btn-primary" onclick="regenerate()">🔄 توليد الخطة</button>
+      <button class="btn btn-outline" onclick="resetProgress()">🗑️ مسح التقدم</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <button class="btn btn-secondary" onclick="window.print()">🖨️ طباعة</button>
+    </div>
+  </div>
+
+  <!-- Progress -->
+  <div class="progress-card">
+    <div class="progress-title">📊 نسبة الإنجاز الكلية</div>
+    <div class="stats-row" id="statsRow"></div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progressFill" style="width:0%">0%</div>
+    </div>
+  </div>
+
+  <!-- Legend -->
+  <div class="legend">
+    <div class="legend-item" style="background:#fff;"><div class="legend-dot" style="background:#fff9c4;border:1.5px solid #f9a825;"></div> يوم حفظ عادي</div>
+    <div class="legend-item" style="background:#fffde7;"><div class="legend-dot" style="background:#fffde7;border:1.5px solid #ffcc80;"></div> مراجعة شهرية</div>
+    <div class="legend-item" style="background:#e8f5e9;"><div class="legend-dot" style="background:#e8f5e9;border:1.5px solid #80cbc4;"></div> مراجعة ربعية</div>
+    <div class="legend-item" style="background:#e3f2fd;"><div class="legend-dot" style="background:#e3f2fd;border:1.5px solid #90caf9;"></div> مراجعة سنوية</div>
+    <div class="legend-item" style="background:#f3e5f5;"><div class="legend-dot" style="background:#f3e5f5;border:1.5px solid #ce93d8;"></div> اكتمل الحفظ</div>
+    <div class="legend-item" style="background:#f5f5f5;"><div class="legend-dot" style="background:#f5f5f5;border:1.5px solid #e0e0e0;"></div> إجازة (الجمعة)</div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('schedule',this)">📋 الجدول</button>
+    <button class="tab-btn" onclick="switchTab('grid',this)">🗂️ شبكة الصفحات</button>
+  </div>
+
+  <!-- Tab: Schedule -->
+  <div class="tab-content active tab-wrap" id="tab-schedule">
+    <!-- Navigation -->
+    <div class="nav-bar">
+      <button class="nav-btn" id="prevMonthBtn" onclick="changeMonth(-1)">▶ السابق</button>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <select class="year-select" id="yearSelect" onchange="jumpToYear()"></select>
+        <span class="month-label" id="monthLabel">—</span>
+      </div>
+      <button class="nav-btn" id="nextMonthBtn" onclick="changeMonth(1)">التالي ◀</button>
+    </div>
+    <div id="monthSummary" class="month-summary"></div>
+    <div class="schedule-wrap">
+      <table id="scheduleTable">
+        <thead>
+          <tr>
+            <th class="td-date">التاريخ</th>
+            <th class="td-type">نوع اليوم</th>
+            <th class="td-activities">المهام</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Tab: Page Grid -->
+  <div class="tab-content tab-wrap" id="tab-grid">
+    <div class="grid-legend">
+      <div class="gl-item"><div class="gl-swatch" style="background:#f5f5f5;"></div> لم يُحفظ بعد</div>
+      <div class="gl-item"><div class="gl-swatch" style="background:#fff9c4;border-color:#ffcc80;"></div> تم الحفظ</div>
+      <div class="gl-item"><div class="gl-swatch" style="background:#c8e6c9;border-color:#66bb6a;"></div> حُفظ وراجع</div>
+    </div>
+    <div class="page-grid" id="pageGrid"></div>
+  </div>
+</div>
+
+<script>
+// ==================== CONFIG ====================
+const TOTAL_PAGES = 604;
+const DAYS_AR = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const MONTHS_AR = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+
+let schedule = [];
+let currentViewYear = 0;
+let currentViewMonth = 0;
+let monthList = []; // list of {year, month} in order
+
+// ==================== HELPERS ====================
+function getKey(d) {
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function getMonthKey(d) {
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+}
+function cloneDate(d) { return new Date(d.getTime()); }
+
+function getLastNWorkingDaysOfMonth(year, month, n) {
+  const lastDay = new Date(year, month + 1, 0).getDate();
+  const result = [];
+  for (let d = lastDay; d >= 1 && result.length < n; d--) {
+    if (new Date(year, month, d).getDay() !== 5) result.unshift(d);
+  }
+  return result;
+}
+function getFirstNWorkingDaysOfMonth(year, month, n) {
+  const lastDay = new Date(year, month + 1, 0).getDate();
+  const result = [];
+  for (let d = 1; d <= lastDay && result.length < n; d++) {
+    if (new Date(year, month, d).getDay() !== 5) result.push(d);
+  }
+  return result;
+}
+
+function buildSpecialDays(startYear, endYear) {
+  const monthly  = new Set();
+  const quarterly = new Set(); // Set of date keys
+  const annual   = new Set();
+
+  for (let year = startYear; year <= endYear + 1; year++) {
+    for (let month = 0; month < 12; month++) {
+      // Last 2 working days of each month → monthly review
+      getLastNWorkingDaysOfMonth(year, month, 2).forEach(d => {
+        monthly.add(getKey(new Date(year, month, d)));
+      });
+      // Dec 18-31 → annual review (overrides monthly)
+      if (month === 11) {
+        for (let d = 18; d <= 31; d++) {
+          const date = new Date(year, 11, d);
+          if (date.getDay() !== 5) {
+            const k = getKey(date);
+            annual.add(k);
+            monthly.delete(k);
+          }
+        }
+      }
+      // First 3 working days of April(3), July(6), October(9) → quarterly
+      if (month === 3 || month === 6 || month === 9) {
+        getFirstNWorkingDaysOfMonth(year, month, 3).forEach(d => {
+          const k = getKey(new Date(year, month, d));
+          quarterly.add(k);
+          monthly.delete(k); // quarterly takes priority
+        });
+      }
+    }
+  }
+  return { monthly, quarterly, annual };
+}
+
+// ==================== SCHEDULE GENERATION ====================
+function generateSchedule(startDateStr) {
+  const startDate = new Date(startDateStr);
+  // Adjust if Friday
+  while (startDate.getDay() === 5) startDate.setDate(startDate.getDate() + 1);
+
+  const endDate = cloneDate(startDate);
+  endDate.setFullYear(endDate.getFullYear() + 3);
+  endDate.setMonth(endDate.getMonth() + 2);
+
+  const { monthly, quarterly, annual } = buildSpecialDays(
+    startDate.getFullYear(), endDate.getFullYear()
+  );
+
+  // Pre-calculate quarterly day-info (which 63-page block each date belongs to)
+  const sortedQ = [...quarterly].sort();
+  // Group into triplets
+  const qGroups = [];
+  for (let i = 0; i < sortedQ.length; i += 3) {
+    qGroups.push(sortedQ.slice(i, i + 3));
+  }
+  const quarterlyInfo = {}; // dateKey -> {pages, dayNum, blockStart, blockEnd}
+  let qCursor = 1;
+  qGroups.forEach((group) => {
+    const blockEnd = Math.min(qCursor + 62, TOTAL_PAGES);
+    const pagesInBlock = blockEnd - qCursor + 1;
+    const pagesPerDay = Math.ceil(pagesInBlock / group.length);
+    group.forEach((key, idx) => {
+      const pStart = qCursor + idx * pagesPerDay;
+      const pEnd   = Math.min(pStart + pagesPerDay - 1, blockEnd);
+      if (pStart <= TOTAL_PAGES) {
+        quarterlyInfo[key] = {
+          dayNum: idx + 1,
+          totalDays: group.length,
+          blockStart: qCursor,
+          blockEnd,
+          pages: Array.from({length: pEnd - pStart + 1}, (_,i) => pStart + i)
+        };
+      }
+    });
+    qCursor += 63;
+    if (qCursor > TOTAL_PAGES) qCursor = 1;
+  });
+
+  // Generate day-by-day
+  const result = [];
+  let nextPage = 1;
+  const memorizedByMonth = {}; // monthKey → [pages]
+  const memorizedByYear  = {}; // yearKey  → [pages]
+
+  let date = cloneDate(startDate);
+  while (date <= endDate) {
+    const key      = getKey(date);
+    const dow      = date.getDay();
+    const monthKey = getMonthKey(date);
+    const yearKey  = String(date.getFullYear());
+
+    if (!memorizedByMonth[monthKey]) memorizedByMonth[monthKey] = [];
+    if (!memorizedByYear[yearKey])   memorizedByYear[yearKey]   = [];
+
+    const day = {
+      date: cloneDate(date),
+      key, dow,
+      dayName: DAYS_AR[dow],
+      isFriday: dow === 5,
+      type: 'friday',
+      memorizeTask: null,
+      reviewTask: null,
+      monthKey, yearKey
+    };
+
+    if (dow !== 5) {
+      if (annual.has(key)) {
+        day.type = 'annual';
+        const pages = [...(memorizedByYear[yearKey] || [])];
+        day.reviewTask = {
+          type: 'annual',
+          label: `مراجعة سنوية شاملة`,
+          pagesFrom: pages.length ? pages[0] : 0,
+          pagesTo:   pages.length ? pages[pages.length-1] : 0,
+          count: pages.length
+        };
+      } else if (quarterly.has(key) && quarterlyInfo[key]) {
+        day.type = 'quarterly';
+        const info = quarterlyInfo[key];
+        day.reviewTask = {
+          type: 'quarterly',
+          label: `مراجعة ربعية - اليوم ${info.dayNum}/${info.totalDays}`,
+          pagesFrom: info.pages[0],
+          pagesTo:   info.pages[info.pages.length-1],
+          count: info.pages.length
+        };
+      } else if (monthly.has(key)) {
+        day.type = 'monthly';
+        const pages = [...(memorizedByMonth[monthKey] || [])];
+        day.reviewTask = {
+          type: 'monthly',
+          label: `مراجعة شهرية`,
+          pagesFrom: pages.length ? pages[0] : 0,
+          pagesTo:   pages.length ? pages[pages.length-1] : 0,
+          count: pages.length
+        };
+      } else if (nextPage <= TOTAL_PAGES) {
+        day.type = 'normal';
+        day.memorizeTask = { page: nextPage };
+        if (nextPage > 1) {
+          const rStart = Math.max(1, nextPage - 5);
+          const rEnd   = nextPage - 1;
+          day.reviewTask = {
+            type: 'daily',
+            label: rEnd === rStart
+              ? `مراجعة الصفحة ${rStart}`
+              : `مراجعة الصفحات ${rStart} – ${rEnd}`,
+            pagesFrom: rStart, pagesTo: rEnd,
+            count: rEnd - rStart + 1
+          };
+        }
+        memorizedByMonth[monthKey].push(nextPage);
+        memorizedByYear[yearKey].push(nextPage);
+        nextPage++;
+      } else {
+        day.type = 'complete';
+        day.reviewTask = {
+          type: 'complete',
+          label: '🎉 اكتمل حفظ القرآن الكريم - مراجعة حرة',
+          pagesFrom: 1, pagesTo: TOTAL_PAGES, count: TOTAL_PAGES
+        };
+      }
+    }
+
+    result.push(day);
+    date.setDate(date.getDate() + 1);
+  }
+
+  return result;
+}
+
+// ==================== STORAGE ====================
+function cbKey(dayKey, suffix) {
+  return `quran_cb_${dayKey}_${suffix}`;
+}
+function saveCb(key, val) {
+  try { localStorage.setItem(key, val ? '1' : '0'); } catch(e) {}
+}
+function loadCb(key) {
+  try { return localStorage.getItem(key) === '1'; } catch(e) { return false; }
+}
+function resetProgress() {
+  if (!confirm('هل تريد مسح كل بيانات التقدم؟')) return;
+  try {
+    const keys = Object.keys(localStorage).filter(k => k.startsWith('quran_cb_'));
+    keys.forEach(k => localStorage.removeItem(k));
+  } catch(e) {}
+  renderCurrentMonth();
+  updateStats();
+  renderPageGrid();
+}
+
+// ==================== STATS ====================
+function updateStats() {
+  let memorized = 0, reviewed = 0, totalCbs = 0, checkedCbs = 0;
+
+  const pageMemorized = new Set();
+  const pageReviewed  = new Set();
+
+  schedule.forEach(day => {
+    if (day.isFriday) return;
+    if (day.memorizeTask) {
+      const k = cbKey(day.key, 'mem');
+      totalCbs++;
+      if (loadCb(k)) { checkedCbs++; pageMemorized.add(day.memorizeTask.page); }
+    }
+    if (day.reviewTask) {
+      const k = cbKey(day.key, 'rev');
+      totalCbs++;
+      if (loadCb(k)) checkedCbs++;
+    }
+  });
+
+  memorized = pageMemorized.size;
+  const pct = TOTAL_PAGES > 0 ? Math.round(memorized / TOTAL_PAGES * 100) : 0;
+  const cbPct = totalCbs > 0 ? Math.round(checkedCbs / totalCbs * 100) : 0;
+
+  // Working days done
+  const today = new Date(); today.setHours(0,0,0,0);
+  let daysPassed = 0;
+  schedule.forEach(d => { if (!d.isFriday && d.date <= today) daysPassed++; });
+
+  document.getElementById('statsRow').innerHTML = `
+    <div class="stat-box"><div class="stat-num">${memorized}</div><div class="stat-label">صفحة محفوظة</div></div>
+    <div class="stat-box"><div class="stat-num">${TOTAL_PAGES - memorized}</div><div class="stat-label">صفحة متبقية</div></div>
+    <div class="stat-box"><div class="stat-num">${pct}%</div><div class="stat-label">نسبة الحفظ</div></div>
+    <div class="stat-box"><div class="stat-num">${checkedCbs}/${totalCbs}</div><div class="stat-label">مهام مكتملة</div></div>
+    <div class="stat-box"><div class="stat-num">${cbPct}%</div><div class="stat-label">إنجاز كلي</div></div>
+    <div class="stat-box"><div class="stat-num">${daysPassed}</div><div class="stat-label">أيام عمل مرّت</div></div>
+  `;
+  const fill = document.getElementById('progressFill');
+  fill.style.width = pct + '%';
+  fill.textContent = pct + '%';
+}
+
+// ==================== RENDER ====================
+function renderCurrentMonth() {
+  const tbody = document.getElementById('tableBody');
+  tbody.innerHTML = '';
+
+  const days = schedule.filter(d =>
+    d.date.getFullYear() === currentViewYear &&
+    d.date.getMonth() === currentViewMonth
+  );
+
+  if (!days.length) {
+    tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;color:#999;padding:20px;">لا توجد بيانات لهذا الشهر</td></tr>';
+    return;
+  }
+
+  // Month summary
+  const memorized = days.filter(d => d.memorizeTask).length;
+  const reviews   = days.filter(d => d.reviewTask).length;
+  const fridays   = days.filter(d => d.isFriday).length;
+  const special   = days.filter(d => ['monthly','quarterly','annual'].includes(d.type)).length;
+
+  let firstPage = null, lastPage = null;
+  days.forEach(d => {
+    if (d.memorizeTask) {
+      if (!firstPage) firstPage = d.memorizeTask.page;
+      lastPage = d.memorizeTask.page;
+    }
+  });
+
+  document.getElementById('monthSummary').innerHTML =
+    `<span>📅 ${MONTHS_AR[currentViewMonth]} ${currentViewYear}</span>
+     <span>📖 أيام الحفظ: ${memorized}</span>
+     <span>✅ أيام المراجعة: ${reviews}</span>
+     <span>🕌 أيام الإجازة: ${fridays}</span>
+     ${firstPage ? `<span>📄 الصفحات: ${firstPage}–${lastPage}</span>` : ''}
+     <span>⭐ أيام خاصة: ${special}</span>`;
+
+  days.forEach(day => {
+    const tr = document.createElement('tr');
+    let rowClass = 'row-normal';
+    if (day.isFriday)             rowClass = 'row-friday';
+    else if (day.type==='monthly') rowClass = 'row-monthly';
+    else if (day.type==='quarterly') rowClass = 'row-quarterly';
+    else if (day.type==='annual')  rowClass = 'row-annual';
+    else if (day.type==='complete') rowClass = 'row-complete';
+    tr.className = rowClass;
+
+    // Date cell
+    const d = day.date;
+    const dateStr = d.toLocaleDateString('ar-EG', { day:'numeric', month:'long', year:'numeric' });
+    const tdDate = `<td class="td-date">
+      <div class="date-day">${day.dayName}</div>
+      <div class="date-full">${dateStr}</div>
+    </td>`;
+
+    // Type badge
+    let badgeClass = 'badge-normal', badgeText = '📖 حفظ ومراجعة';
+    if (day.isFriday)              { badgeClass='badge-friday';    badgeText='🌙 إجازة'; }
+    else if (day.type==='monthly') { badgeClass='badge-monthly';   badgeText='📋 مراجعة شهرية'; }
+    else if (day.type==='quarterly'){ badgeClass='badge-quarterly'; badgeText='📗 مراجعة ربعية'; }
+    else if (day.type==='annual')  { badgeClass='badge-annual';    badgeText='📘 مراجعة سنوية'; }
+    else if (day.type==='complete'){ badgeClass='badge-complete';  badgeText='🌟 اكتمل الحفظ'; }
+    else if (!day.memorizeTask && day.reviewTask) { badgeText='✅ مراجعة'; }
+    const tdType = `<td class="td-type"><span class="type-badge ${badgeClass}">${badgeText}</span></td>`;
+
+    // Activities cell
+    let tasksHTML = '<div class="tasks-list">';
+
+    if (day.isFriday) {
+      tasksHTML += `<div class="task-friday">🌙 يوم الجمعة - إجازة أسبوعية</div>`;
+    } else {
+      // Memorize task
+      if (day.memorizeTask) {
+        const memCbKey = cbKey(day.key, 'mem');
+        const checked  = loadCb(memCbKey) ? 'checked' : '';
+        tasksHTML += `
+          <div class="task-item task-memorize">
+            <div class="cb-wrap">
+              <input type="checkbox" class="task-cb" id="${memCbKey}" ${checked}
+                onchange="handleCb('${memCbKey}', this.checked)">
+              <label for="${memCbKey}" class="task-text">
+                ✍️ <strong>حفظ</strong>: الصفحة رقم
+              </label>
+              <span class="page-badge">${day.memorizeTask.page}</span>
+            </div>
+          </div>`;
+      }
+      // Review task
+      if (day.reviewTask) {
+        const revCbKey = cbKey(day.key, 'rev');
+        const checked  = loadCb(revCbKey) ? 'checked' : '';
+        let taskClass = 'task-review-daily';
+        let icon = '🔁';
+        let badgeCls = 'review-badge';
+        if (day.reviewTask.type==='monthly') { taskClass='task-review-monthly'; icon='📋'; badgeCls='monthly-badge'; }
+        else if (day.reviewTask.type==='quarterly') { taskClass='task-review-quarterly'; icon='📗'; badgeCls='quarterly-badge'; }
+        else if (day.reviewTask.type==='annual')    { taskClass='task-review-annual';    icon='📘'; badgeCls='annual-badge'; }
+        else if (day.reviewTask.type==='complete')  { taskClass='task-complete';          icon='🌟'; badgeCls='complete-badge'; }
+
+        let pagesLabel = '';
+        if (day.reviewTask.pagesFrom && day.reviewTask.pagesTo) {
+          pagesLabel = day.reviewTask.pagesFrom === day.reviewTask.pagesTo
+            ? `ص ${day.reviewTask.pagesFrom}`
+            : `ص ${day.reviewTask.pagesFrom}–${day.reviewTask.pagesTo}`;
+          if (day.reviewTask.count > 2) pagesLabel += ` (${day.reviewTask.count} صفحة)`;
+        }
+
+        tasksHTML += `
+          <div class="task-item ${taskClass}">
+            <div class="cb-wrap">
+              <input type="checkbox" class="task-cb" id="${revCbKey}" ${checked}
+                onchange="handleCb('${revCbKey}', this.checked)">
+              <label for="${revCbKey}" class="task-text">
+                ${icon} <strong>مراجعة</strong>: ${day.reviewTask.label}
+              </label>
+              ${pagesLabel ? `<span class="page-badge ${badgeCls}">${pagesLabel}</span>` : ''}
+            </div>
+          </div>`;
+      }
+      // If neither (shouldn't happen for non-friday)
+      if (!day.memorizeTask && !day.reviewTask) {
+        tasksHTML += `<div class="task-friday">لا توجد مهام مجدولة</div>`;
+      }
+    }
+
+    tasksHTML += '</div>';
+    const tdAct = `<td class="td-activities">${tasksHTML}</td>`;
+
+    tr.innerHTML = tdDate + tdType + tdAct;
+    tbody.appendChild(tr);
+  });
+}
+
+function handleCb(key, val) {
+  saveCb(key, val);
+  updateStats();
+  renderPageGrid();
+}
+
+// ==================== PAGE GRID ====================
+function renderPageGrid() {
+  const grid = document.getElementById('pageGrid');
+  if (!grid) return;
+
+  // Build page status
+  const pageStatus = {}; // page -> {memorized: bool, reviewed: bool}
+  schedule.forEach(day => {
+    if (day.isFriday) return;
+    if (day.memorizeTask) {
+      const p = day.memorizeTask.page;
+      if (!pageStatus[p]) pageStatus[p] = {memorized:false, reviewed:false};
+      if (loadCb(cbKey(day.key,'mem'))) pageStatus[p].memorized = true;
+    }
+    if (day.reviewTask && day.type==='normal' && day.reviewTask.type==='daily') {
+      for (let p = day.reviewTask.pagesFrom; p <= day.reviewTask.pagesTo; p++) {
+        if (!pageStatus[p]) pageStatus[p] = {memorized:false, reviewed:false};
+        if (loadCb(cbKey(day.key,'rev'))) pageStatus[p].reviewed = true;
+      }
+    }
+  });
+
+  let html = '';
+  for (let p = 1; p <= TOTAL_PAGES; p++) {
+    const s = pageStatus[p] || {};
+    let cls = '';
+    let title = `الصفحة ${p}`;
+    if (s.memorized && s.reviewed) { cls='both'; title += ' ✓ محفوظ ومراجع'; }
+    else if (s.memorized)          { cls='memorized'; title += ' ✓ محفوظ'; }
+    else if (s.reviewed)           { cls='reviewed'; title += ' مراجع'; }
+    html += `<div class="pg-cell ${cls}" title="${title}">${p}</div>`;
+  }
+  grid.innerHTML = html;
+}
+
+// ==================== NAVIGATION ====================
+function buildMonthList() {
+  const seen = new Set();
+  monthList = [];
+  schedule.forEach(d => {
+    const k = `${d.date.getFullYear()}-${d.date.getMonth()}`;
+    if (!seen.has(k)) {
+      seen.add(k);
+      monthList.push({year: d.date.getFullYear(), month: d.date.getMonth()});
+    }
+  });
+}
+function buildYearSelect() {
+  const sel = document.getElementById('yearSelect');
+  const years = [...new Set(monthList.map(m => m.year))];
+  sel.innerHTML = years.map(y => `<option value="${y}" ${y===currentViewYear?'selected':''}>${y}</option>`).join('');
+}
+function changeMonth(delta) {
+  const idx = monthList.findIndex(m => m.year===currentViewYear && m.month===currentViewMonth);
+  const newIdx = idx + delta;
+  if (newIdx < 0 || newIdx >= monthList.length) return;
+  const nm = monthList[newIdx];
+  currentViewYear  = nm.year;
+  currentViewMonth = nm.month;
+  document.getElementById('monthLabel').textContent = MONTHS_AR[currentViewMonth] + ' ' + currentViewYear;
+  buildYearSelect();
+  renderCurrentMonth();
+  window.scrollTo({top: document.getElementById('tab-schedule').offsetTop - 60, behavior:'smooth'});
+}
+function jumpToYear() {
+  const y = parseInt(document.getElementById('yearSelect').value);
+  const nm = monthList.find(m => m.year === y);
+  if (!nm) return;
+  currentViewYear  = nm.year;
+  currentViewMonth = nm.month;
+  document.getElementById('monthLabel').textContent = MONTHS_AR[currentViewMonth] + ' ' + currentViewYear;
+  renderCurrentMonth();
+}
+
+// ==================== TABS ====================
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-' + name).classList.add('active');
+  if (name === 'grid') renderPageGrid();
+}
+
+// ==================== INIT ====================
+function regenerate() {
+  const val = document.getElementById('startDate').value;
+  if (!val) { alert('الرجاء تحديد تاريخ البدء'); return; }
+  schedule = generateSchedule(val);
+  buildMonthList();
+  // Set current view to first month
+  if (monthList.length) {
+    currentViewYear  = monthList[0].year;
+    currentViewMonth = monthList[0].month;
+  }
+  document.getElementById('monthLabel').textContent = MONTHS_AR[currentViewMonth] + ' ' + currentViewYear;
+  buildYearSelect();
+  renderCurrentMonth();
+  updateStats();
+  renderPageGrid();
+}
+
+// Run on load
+window.addEventListener('DOMContentLoaded', () => {
+  regenerate();
+});
+</script>
+</body>
+</html>
